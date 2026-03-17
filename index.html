@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layla Adelia | The Writer's Pool</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Quicksand', sans-serif;
+            background: #F8F1DC;
+            color: #3E2E1F;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TEMA UNIK: Mustard & Navy - kombinasi jarang dipakai */
+        :root {
+            --primary: #2C3E50;        /* navy deep */
+            --secondary: #F39C12;       /* mustard bold */
+            --accent: #E67E22;           /* orange pumpkin */
+            --paper: #FDFAF3;
+            --ink: #1E2B38;
+            --swim: #3498DB;             /* aksen biru untuk renang */
+        }
+
+        /* HEADER BERBENTUK SEGITIGA TERBALIK */
+        .header-wave {
+            background: var(--primary);
+            padding: 1.5rem 2rem 3rem 2rem;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: 1rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border: 2px solid var(--secondary);
+            color: white;
+            padding: 0.8rem 2.2rem;
+            border-radius: 0 30px 0 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.2);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            border-color: white;
+            transform: translateY(-5px);
+            box-shadow: 8px 8px 0 var(--ink);
+        }
+
+        .nav-btn.active {
+            background: var(--secondary);
+            color: var(--primary);
+            border-color: white;
+            box-shadow: 8px 8px 0 var(--ink);
+        }
+
+        /* MAIN DENGAN SIDEBAR EFFECT */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem 2rem 2rem;
+            margin-top: -1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 1300px;
+            background: var(--paper);
+            border-radius: 60px 60px 30px 30px;
+            border: 4px solid var(--secondary);
+            box-shadow: 20px 20px 0 var(--primary), 0 0 0 8px #FDE3A7;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* STRIPES DEKORATIF */
+        .page-stripe {
+            height: 12px;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--secondary) 25%, var(--primary) 25%, var(--primary) 50%, var(--secondary) 50%, var(--secondary) 75%, var(--primary) 75%, var(--primary) 100%);
+            background-size: 200% 100%;
+        }
+
+        /* KONTEN HALAMAN */
+        .page-content {
+            padding: 2.5rem;
+            display: none;
+        }
+
+        .page-content.active-page {
+            display: block;
+            animation: fadeSlide 0.4s ease;
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(15px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TITLE DENGAN SIDE LINE */
+        .section-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-badge .line {
+            height: 5px;
+            width: 60px;
+            background: var(--secondary);
+            border-radius: 10px;
+        }
+
+        .section-badge h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-badge i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+
+        /* CARD SISTEM GRID YANG BERBEDA */
+        .split-panel {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            background: #FCF7EC;
+            padding: 2rem;
+            border-radius: 30px;
+            border: 3px dashed var(--secondary);
+        }
+
+        .avatar-box {
+            background: var(--primary);
+            border-radius: 50% 50% 30% 30%;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 6px solid var(--secondary);
+            box-shadow: -15px 15px 0 #D5B78C;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            max-width: 280px;
+            filter: drop-shadow(0 10px 5px rgba(0,0,0,0.2));
+        }
+
+        .intro-wrap {
+            background: white;
+            padding: 2rem;
+            border-radius: 40px 0 40px 0;
+            box-shadow: 15px 15px 0 var(--primary);
+        }
+
+        .intro-wrap h1 {
+            font-size: 3.2rem;
+            color: var(--primary);
+            line-height: 1.1;
+            border-bottom: 6px dotted var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .floating-tag {
+            display: inline-block;
+            background: var(--secondary);
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
+            box-shadow: 5px 5px 0 var(--primary);
+        }
+
+        /* ABOUT STYLE BERBEDA */
+        .about-bento {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .bento-item {
+            background: white;
+            border: 3px solid var(--primary);
+            padding: 1.8rem 1.2rem;
+            border-radius: 30px 10px 30px 10px;
+            box-shadow: 8px 8px 0 var(--secondary);
+        }
+
+        .bento-item.large {
+            grid-column: span 2;
+        }
+
+        .bento-item i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .bento-item h3 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* HOBI DENGAN LAYOUT VERTICAL TIMELINE */
+        .hobi-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .hobi-timeline::before {
+            content: '';
+            position: absolute;
+            left: 40px;
+            top: 10px;
+            bottom: 10px;
+            width: 5px;
+            background: linear-gradient(var(--secondary), var(--primary));
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px 50px 20px 50px;
+            border: 3px solid var(--primary);
+            margin-left: 20px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            width: 30px;
+            height: 30px;
+            background: var(--secondary);
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .timeline-icon {
+            font-size: 3rem;
+            min-width: 80px;
+            text-align: center;
+            color: var(--secondary);
+        }
+
+        .timeline-content h3 {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        /* KONTAK DENGAN BUBBLE */
+        .contact-bubbles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .bubble {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            border: 6px solid var(--secondary);
+            box-shadow: 15px 15px 0 #E6C28C;
+            transition: 0.3s;
+        }
+
+        .bubble:hover {
+            transform: scale(1.05) rotate(5deg);
+            background: var(--secondary);
+            color: var(--primary);
+            border-color: white;
+        }
+
+        .bubble i {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bubble a {
+            color: inherit;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+        }
+
+        .quote-stamp {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 1.5rem;
+            border-radius: 80px 20px 80px 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            border: 4px solid var(--primary);
+            margin-top: 2rem;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #FEF9E7;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 8px solid var(--secondary);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 800px) {
+            .split-panel { grid-template-columns: 1fr; }
+            .about-bento { grid-template-columns: 1fr; }
+            .bento-item.large { grid-column: span 1; }
+            .hobi-timeline::before { left: 25px; }
+            .timeline-item::before { left: -29px; width: 20px; height: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-wave">
+        <nav>
+            <a href="#" class="nav-btn active" data-page="beranda">Beranda</a>
+            <a href="#" class="nav-btn" data-page="tentang">Tentang</a>
+            <a href="#" class="nav-btn" data-page="hobi">Hobi</a>
+            <a href="#" class="nav-btn" data-page="kontak">Kontak</a>
+        </nav>
+    </div>
+
+    <main>
+        <div class="page-container">
+            <div class="page-stripe"></div>
+            
+            <!-- HALAMAN BERANDA -->
+            <div id="beranda" class="page-content active-page">
+                <div class="section-badge">
+                    <div class="line"></div>
+                    <i class="fas fa-feather-alt"></i>
+                    <h2>Beranda</h2>
+                </div>
+                
+                <div class="split-panel">
+                    <div class="avatar-box">
+                        <img src="lay.jpeg"
+                             alt="Layla Adelia">
+                    </div>
+                    <div class="intro-wrap">
+                        <h1>Layla<br>Adelia</h1>
+                        <div class="floating-tag">
+                            <i class="fas fa-pen"></i> Writer · <i class="fas fa-swimmer"></i> Swimmer
+                        </div>
+                        <p style="font-size: 1.3rem; margin: 1.5rem 0; line-height: 1.5;">"Menulis adalah bagian dari diri saya. Setiap kata adalah celupan jiwa."</p>
+                        <div style="background: #FEF5E3; padding: 1rem; border-radius: 30px; border-left: 8px solid var(--secondary);">
+                            <i class="fas fa-graduation-cap" style="color: var(--secondary);"></i> Lulusan SMP Muhammadiyah · Minat belajar tinggi
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN TENTANG -->
+            <div id="tentang" class="page-content">
+                <div class="section-badge">
+                    <div class="line"></div>
+                    <i class="fas fa-user"></i>
+                    <h2>Tentang</h2>
+                </div>
+
+                <div class="about-bento">
+                    <div class="bento-item large">
+                        <i class="fas fa-quote-right"></i>
+                        <h3>Perkenalan</h3>
+                        <p style="font-size: 1.2rem;">Halo, perkenalkan saya Layla Adelia. Saya merupakan lulusan dari SMP Muhammadiyah, namun saya merupakan orang yang mempunyai minat tinggi dalam belajar. Saya sangat suka menulis, dan menurut saya menulis adalah bagian diri saya.</p>
+                    </div>
+                    <div class="bento-item">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Minat</h3>
+                        <p>Belajar hal baru, mengeksplorasi ide, dan berenang untuk keseimbangan hidup.</p>
+                    </div>
+                    <div class="bento-item">
+                        <i class="fas fa-medal"></i>
+                        <h3>Prinsip</h3>
+                        <p>Menulis adalah napas, berenang adalah irama.</p>
+                    </div>
+                    <div class="bento-item">
+                        <i class="fas fa-smile"></i>
+                        <h3>Status</h3>
+                        <p>Fresh graduate SMA, siap belajar lebih tinggi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN HOBI (BERENANG & MENULIS) -->
+            <div id="hobi" class="page-content">
+                <div class="section-badge">
+                    <div class="line"></div>
+                    <i class="fas fa-heart"></i>
+                    <h2>Hobi</h2>
+                </div>
+
+                <div class="hobi-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-swimmer"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Berenang</h3>
+                            <p style="font-size: 1.2rem;">Aktivitas yang membuat tubuh segar dan pikiran jernih. Biasanya 2-3 kali seminggu di kolam renang umum.</p>
+                            <span style="background: var(--secondary); padding: 0.2rem 1rem; border-radius: 50px; display: inline-block; margin-top: 0.5rem;">🏊‍♀️ Gaya bebas & punggung</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Menulis</h3>
+                            <p style="font-size: 1.2rem;">Menulis bagi saya adalah sebuah hoby yang sangat bagus.</p>
+                            <span style="background: var(--secondary); padding: 0.2rem 1rem; border-radius: 50px; display: inline-block; margin-top: 0.5rem;">📝diary </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; background: var(--primary); color: white; padding: 1.2rem; border-radius: 20px 50px; text-align: center; border: 4px solid var(--secondary);">
+                    <i class="fas fa-droplet"></i> + <i class="fas fa-feather"></i> = Keseimbangan hidup
+                </div>
+            </div>
+
+            <!-- HALAMAN KONTAK -->
+            <div id="kontak" class="page-content">
+                <div class="section-badge">
+                    <div class="line"></div>
+                    <i class="fas fa-phone-alt"></i>
+                    <h2>Kontak</h2>
+                </div>
+
+                <div class="contact-bubbles">
+                    <div class="bubble">
+                        <i class="fab fa-instagram"></i>
+                        <a href="https://instagram.com/laylaaj" target="_blank">@laylaaj</a>
+                    </div>
+                    <div class="bubble">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/6283852379906" target="_blank">0838-5237-9906</a>
+                    </div>
+                </div>
+
+                <div class="quote-stamp">
+                    <i class="fas fa-feather-alt"></i>  "Menulis adalah bagian diriku"  <i class="fas fa-feather-alt"></i>
+                </div>
+
+                <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;">
+                    <span style="background: var(--primary); color: white; padding: 0.8rem 1.5rem; border-radius: 50px;"><i class="fas fa-book"></i> Suka menulis</span>
+                    <span style="background: var(--secondary); color: var(--primary); padding: 0.8rem 1.5rem; border-radius: 50px; font-weight: 700;"><i class="fas fa-swimmer"></i> Berenang</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Layla Adelia · The Writer's Pool · Semua kata adalah riak air</p>
+    </footer>
+
+    <script>
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const pages = document.querySelectorAll('.page-content');
+
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active-page');
+            }
+
+            navBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-page') === pageId) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+                history.pushState(null, null, `#${pageId}`);
+            });
+        });
+
+        window.addEventListener('load', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash && ['beranda', 'tentang', 'hobi', 'kontak'].includes(hash)) {
+                showPage(hash);
+            } else {
+                showPage('beranda');
+            }
+        });
+
+        window.addEventListener('popstate', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash && ['beranda', 'tentang', 'hobi', 'kontak'].includes(hash)) {
+                showPage(hash);
+            } else {
+                showPage('beranda');
+            }
+        });
+    </script>
+</body>
+</html>
